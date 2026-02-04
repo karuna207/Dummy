@@ -1,0 +1,19 @@
+groups:
+- name: system-alerts
+  rules:
+- alert: HighCPUUsage
+  expr: (1 - avg by (instance)(rate(node_cpu_seconds_total{mode="idle"}[5m]))) * 100 > 70
+  for: 30s
+  labels:
+    severity: critical
+  annotations:
+    summary: "High CPU usage detected"
+    description: "CPU usage has been above 70% for 30 seconds"
+- alert: AlwaysFiringTest
+  expr: vector(1)
+  for: 10s
+  labels:
+    severity: warning
+  annotations:
+    summary: "Test alert that always fires"
+    description: "This is a test alert to verify alerting pipeline."
